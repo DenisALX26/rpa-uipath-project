@@ -3,5 +3,5 @@
 .settings/
 .tmh/
 *.nupkg
-Performer/Data/Atasamente/
+Performer/Data/Attachments/
 Performer/Data/Output/
