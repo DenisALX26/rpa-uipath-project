@@ -1,6 +1,26 @@
 {
   "Settings": {
-    "logF_BusinessProcessName": "Framework"
+    "logF_BusinessProcessName": "CFL_Complaints",
+    "OrchestratorQueueName": "CFL_Complaints",
+    "OrchestratorQueueFolder": "CFL",
+    "BackOfficeURL": "",
+    "BO_CredentialAsset": "BO_Credential",
+    "Email_CredentialAsset": "Email_Credential",
+    "SupportEmailAsset": "SupportEmail",
+    "TicketsPath": "Data\\Sold_Tickets.xlsx",
+    "ReportPath": "Data\\Output\\Complaints_Report.xlsx",
+    "AttachmentsFolder": "Data\\Attachments",
+    "DeadlineDays": 90,
+    "Threshold1Minutes": 60,
+    "Percent1": 25,
+    "Threshold2Minutes": 120,
+    "Percent2": 50,
+    "RouteValidationMode": "Infofer",
+    "InfoferTrainURL": "https://mersultrenurilor.infofer.ro/ro-RO/Tren/",
+    "InfoferRoutesURL": "https://mersultrenurilor.infofer.ro/ro-RO/Rute-trenuri/",
+    "InfoferTimeoutSec": 20,
+    "InfoferPauseSec": 3,
+    "FallbackTimetablePath": "Data\\Timetable_Fallback.xlsx"
   },
   "Constants": {
     "MaxRetryNumber": 0,
