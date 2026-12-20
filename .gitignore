@@ -5,3 +5,4 @@
 *.nupkg
 Performer/Data/Attachments/
 Performer/Data/Output/
+~*.xaml
