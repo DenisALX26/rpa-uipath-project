@@ -1,4 +1,19 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="AI_AnalyzeComplaint" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="AI_AnalyzeComplaint_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="AI_AnalyzeComplaint" this:AI_AnalyzeComplaint.in_ComplaintText="[&quot;Buna ziua, am calatorit pe 20 noiembrie cu R 3021 de la Bucuresti la Pitesti, vagonul 2. Vagonul era foarte murdar, cosurile de gunoi pline, iar toaleta era inchisa pe tot parcursul calatoriei. Trenul a venit la timp, dar conditiile au fost foarte proaste. Va rog sa luati masuri. Elena Dumitru&quot;]" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:isactr="http://schemas.uipath.com/workflow/integration-service-activities/isactr" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uiascb="clr-namespace:UiPath.IntegrationService.Activities.SWEntities.C3EC4FE2512_categorize_Create.Bundle;assembly=C3EC4FE2512_categori.Qos6W3yJpCI1Y70ed3QdzKX4" xmlns:uiascb1="clr-namespace:UiPath.IntegrationService.Activities.SWEntities.C3EC4FE2512_v2_sub_generateChatCompletion_Create.Bundle;assembly=C3EC4FE2512_v2_sub_g.uiODKJixHI1S2s3r4k3s72" xmlns:uiascb2="clr-namespace:UiPath.IntegrationService.Activities.SWEntities.C3EC4FE2512_v1_sub_sentimentminus_signanalysis_Create.Bundle;assembly=C3EC4FE2512_v1_sub_s.JuICk1cSdDN1xsTpD3NgBKV1" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_Priority" Type="OutArgument(x:String)" />
+    <x:Property Name="out_Summary" Type="OutArgument(x:String)" />
+    <x:Property Name="out_Category" Type="OutArgument(x:String)" />
+    <x:Property Name="out_DelayMinutes" Type="OutArgument(x:Int32)" />
+    <x:Property Name="out_TravelDate" Type="OutArgument(x:String)" />
+    <x:Property Name="out_Train" Type="OutArgument(x:String)" />
+    <x:Property Name="out_TicketNo" Type="OutArgument(x:String)" />
+    <x:Property Name="in_AttachmentsText" Type="InArgument(x:String)" />
+    <x:Property Name="in_ComplaintText" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>AI_AnalyzeComplaint_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
       <x:String>System.Activities</x:String>
@@ -25,6 +40,26 @@
       <x:String>System.Windows.Markup</x:String>
       <x:String>GlobalVariablesNamespace</x:String>
       <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Models.FilterBuilder</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Models</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Helpers.TypeDetailsCustomization</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Activities</x:String>
+      <x:String>UiPath.Platform.Activities</x:String>
+      <x:String>UiPath.IntegrationService.Activities.SWEntities.C3EC4FE2512_categorize_Create.Bundle</x:String>
+      <x:String>UiPath.IntegrationService.Activities.SWEntities.C3EC4FE2512_v2_sub_generateChatCompletion_Create.Bundle</x:String>
+      <x:String>UiPath.IntegrationService.Activities.SWEntities.C3EC4FE2512_v1_sub_sentimentminus_signanalysis_Create.Bundle</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.Web.Activities.JSON.Models</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -50,13 +85,422 @@
       <AssemblyReference>System.Net.Mail</AssemblyReference>
       <AssemblyReference>System.ObjectModel</AssemblyReference>
       <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.IntegrationService.Activities.Runtime</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>C3EC4FE2512_categori.Qos6W3yJpCI1Y70ed3QdzKX4</AssemblyReference>
+      <AssemblyReference>C3EC4FE2512_v2_sub_g.uiODKJixHI1S2s3r4k3s72</AssemblyReference>
+      <AssemblyReference>C3EC4FE2512_v1_sub_s.JuICk1cSdDN1xsTpD3NgBKV1</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="AI_AnalyzeComplaint" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldCollapseAll">True</x:Boolean>
+      <x:Boolean x:Key="ShouldExpandAll">False</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence DisplayName="AI_AnalyzeComplaint" sap:VirtualizedContainerService.HintSize="522,529.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="strJson" />
+      <Variable x:TypeArguments="x:String" Name="strPrompt" />
+      <Variable x:TypeArguments="uiascb2:v1_sub_sentimentminus_signanalysis_Create" Name="sentimentAnalysis">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:String x:Key="SourceIdRef">ConnectorActivity_3</x:String>
+            <x:String x:Key="SourcePropertyName">Jit_v1_sub_sentimentminus_signanalysis</x:String>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </Variable>
+      <Variable x:TypeArguments="njl:JObject" Name="jsonResult" />
+      <Variable x:TypeArguments="x:String" Name="strTopCategory" />
+    </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
+    <Assign sap:VirtualizedContainerService.HintSize="449.6,56.8" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strPrompt]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["You analyze complaints sent to the Romanian railway company CFL. Extract the data from the complaint and the attachment text below. Answer ONLY with valid JSON, with no other text and no markdown. Use exactly these keys: ticket_no (string or null), train (string or null, for example IR 1581), travel_date (string in dd.MM.yyyy format or null), delay_minutes (whole number or null), category (one of Delay, Cleanliness, AirConditioning, Staff, Refund, Other), summary (one short English sentence). If a value is not in the text, use null. Do not invent values." + Environment.NewLine + "Complaint: " + in_ComplaintText + Environment.NewLine + "Attachment text: " + in_AttachmentsText]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="449.6,56.8" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <TryCatch.Try>
+        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="449.6,278.4" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="uiascb2:v1_sub_sentimentminus_signanalysis_Create" Name="sentimentAnalysis" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <isactr:ConnectorActivity Configuration="H4sIAAAAAAAACpVWbVMbNxD+Kxp9PlwIeZl6ms6AgeIAxYlJSKfDZNbScqf6TrpIKxOH8X/v7N3ZvrMNtMMHc1pppefZZ18e5ZnBXIeBswTGopf9RzlG8CqDSY61Ufb/vkvk0JaRVguP8k8oUPZl4TTm1f+JPDGhzGHeWK7YImxjwqC8Kck4K/vyJkORokUPZGYojoaiciOcF8MTQU7EgD1xk5kgQJGZGZoLjfcQcwpspgybEw+GsuozM2mGgcT3CDlvd5OAfoZauEhlpERk7gFn6BMBQpv7e/RoqXGiwIoJioA5KkItJhD4oBUag/ErH0GA1YIwkLFpT4wfDKnM2LT2Eio3GcxQmKIERYE98NPq0z2ZyJt5ycwE8samMpFj5+naa6Z972A/kZfOTWPJMbie/IOK2hwHubR/gTyulmUiR0CZ7MtfUqSr7k4+z9GSuhWZu0UVDpNavujSgT6en9Tkyj75iIk8tRz9zwH99Qy9NxqXlpELpgniyJsC/FwuklpER4oNjVqqlUunoNn8MaKfy0Re2wHYGYSlv2G4QsqcHoGHAomZYMMiWQlMOUtoaUteg/X6lraaMywVBYSp8+bnUlBFDMTRLr2bGY1aQBAg6pC8EKM3beJ2M/EJQ+lsWPH1Cb9HltDye5OXY6f53Bpt81wM24A7pg7mjqkB4CoFdQG8TeSZ8wWQ7EttqniBn/9WY03qn98r75UcGqE9Ll7AnciBK0pnORx9ebJyXEFYftwanSKxh1tjtXu4MZRvwapNXXCjOlCrSFYbBy6Phb3A+YabedvW9cM0CndfpaTasfvcVM9/dlvFyPLKtvvOhu69ra/n/TYPeG7/YvH/JaU7z+xqauOuVq51IIwz54mr4dbDmkSbINfBda7pnhBnzgv8AUWZY8LZpqMiEWJZsi8yaooUEqFiIFegFx5nBh9CIpDUC3n47uU83EnKZvlpkfR17zTHAi2FvTH6mVG4N/Lu3uTbfa2xM6SlvUPW0BJ6C7nwLnKnEBnHdRtQN8kkN7A9BSUoQ1XmrBAOw7nRGu1/qMEtxOcITNbTJfYukddVZ9pu6h8MfVsH88lK9HMb/BrnZ8N9qcdspNznnW2I63GjmBkyGHrj21NL9b+Dw9PB67PTV28OXrXu/jbwCIS942h1jr0tQyJ2net9dOHt7eH8QzkYHvz1bh/14Uf98+Lr60R8QR+Ms+8Pevv8l4hBzCl6fG8xkoc8EaM4yY3i0uKmaN/bmHOT5azDQLJ/D3nA7UK/SX9N7c6O98HUlG+3unVZ2Nnr2nVju+kZe4+ep5Xlro0k3SnBRmOLlwEuvwfRAz1dfZ7AveCpY2gDgVW4UmJgeTcRkX1ZxaSqidaiIucvcC77MpoSKNtrfsB4PZWJbFQ0bzAtn5V0R6eOis+JyjoXOHVcIM4bfnvOJWvpcJfIB6Ay1K3xi1++WK4fe/cQ0A8Ji2a9ycsLnDfz0AjUFFJsYz182wXb3FvnjfgD7dFQrFOlvbPt5deD3rsV6GfS9GlWrstqDq8HiSqp5CZV1+Ob1pzZOX0JNo2Qslfk/nIFP0aQ4pit/Vf7+4k8h3DsEabGpoMMbMrcNRobhnpyDGOXR37CJwwueoX1ALoS2Q3+oOPcqWmnSoE5MUHlYIqqzvEm2ZdHw2oQL2CKojCBYIqhJ0Y5QkChXZzkKFSGaip8o2jmtlVTb1wpF3eLfwFynkjIGw0AAA==" ConnectionId="8c7a1b4a-358d-4351-9b75-be3ec4fe2512" DisplayName="Categorize" sap:VirtualizedContainerService.HintSize="416,56.8" sap2010:WorkflowViewState.IdRef="ConnectorActivity_1" UiPathActivityTypeId="f6c9a20f-7e4c-3114-977f-69cc35299639">
+            <isactr:ConnectorActivity.FieldObjects>
+              <isactr:FieldObject Name="content" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <InArgument x:TypeArguments="x:String">[in_ComplaintText]</InArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="categories" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[new System.Collections.Generic.Dictionary(Of System.String, System.String) From { { "Delay", "Train was late, delayed, or cancelled" },{ "Cleanliness", "Dirty train, toilets, seats or station" },{ "AirConditioning", "Heating or air conditioning problems, too hot or too cold" },{ "Staff", "Rude or unhelpful staff, conductor behaviour" },{ "Refund", "Request for money back for a ticket not used" },{ "Other", "Anything that fits none of the other categories" } }]</InArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="modelName" Type="FieldArgument" />
+              <isactr:FieldObject Name="description" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <InArgument x:TypeArguments="x:String">A complaint from a train passenger sent to the railway company</InArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="Xminus_signElementsminus_signServiceminus_signProfile" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <InArgument x:TypeArguments="x:String">high-capacity</InArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="Jit_categorize" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <OutArgument x:TypeArguments="uiascb:categorize_Create" />
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="out_category" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <OutArgument x:TypeArguments="x:String">[strTopCategory]</OutArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+            </isactr:ConnectorActivity.FieldObjects>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </isactr:ConnectorActivity>
+          <isactr:ConnectorActivity Configuration="H4sIAAAAAAAACu09f3PbNrJfBaN/zrmRFEmxkzYznXuyLMeKf+kkObnXaycDkZCIigJYALStZPJx7o/3Oe6LvVkApAmSEhU3TdKW05lGBhYLYLFYLJa7iw+NU0pCXw44U5gyIhovPzSmBAsvwPOQmMrGy3//3GyMWBSrtOBD4wqvSeNlY819EurfzcYJlVGIN7bmEmoQs1VEeoJGinLWeNmYBQQtCSMCK3pLUH+ENBrEBRqdIMVRLEkbzQIqEfYUvaVqg3yywHGoJFSrgNgWd1QF+s+ALgMiFfo1xiGA87kk4pb4iMcqilUTBfyO3BLRRBj5dLEggjBlkXiYoTlBkoTEU8RHcyyhIUM+kVSkOCTCzEeKSEXZso2md1R5AWVLg0VqNAG+JYiuI+wpCRhgaKZ1u9FszDYRUEYqQdmy0WxMuVDXwgeyt7qdZuOC81UcwRpcz38hnsrSWDaS+jc4jNPiRrMxxipovGw8XRJ16UJCe1ithp9ZmZ8/6uWgSwYdXXDsH29ODHEbL5WISbMxZLD6N5KI61siBPVJUjPmktpFHAu6xmLT+Ng0TNT3oMJyiy654B62wP+Midg0mo1rNsDsFssE30heEhVwf4wFXhMFlICKj82UwSZ4OSG/xkSqAoe5VQ6HTfAS2Tq0m/A9aKpnn9D1A0I/NRYCWjNv8y4iDIdq81PjJeo2oWqN798pviJMQtlRp6NL2QNAJIgkzCPFppHg60jB3z813gbUCxAXS8zoe00nFPDQl5pnQoJ9YK3I0htRw0sLoCviCzThc66oh8aCe0RK1I8VXxssB5Nx/8k/fmroHimTSsR6aUy3/8tjhAVBGFG24MK0wSGKBL+lPhG2nSLrCPZnLAi067SPTDGP3kV6Ph8bWTYayTPq+4Qly1dggMs4VDTCApaqetENnQoLPk6LC+IklkTAHNaRQgsuNLG8ACvk8XUUEk0YkTLLDn543mwA48C+T5g0P5dj7gPbp6OlcjwamT3jF8c8GiGfKKKXoDD0twFRAREg1AwQAviF4Gs9AwpC106rjdBJRgYucChJRqjMOQ8JZu5kXuSZW7fKLtyODZ2fMSxcZqePMYjQwtJReUpDRUQFSRYayFDfJclogSRRWswD9RFmG0sb4gN1no7PRuiOhiHI7DWWK5DYZMEFSHCmd409Ii4uLttotDCkajpIUgSUeWHsEz/ZYCmtRwzNuQqQhyWRTV1XigDfYhrCPBMMVtwjdMUVQQp4kDpT0lDpObXINEJrvNGD0gcI8auW97vK5c1J5g8N89sinQb8rtFsTOJQHxMfGhOy0C3KGXskByHBemPYjkbyLRerRcjvhvcg9aReQluZINNjA/ww+Z8//gzM4gzjDA6YRw0jOUQ+ZRS6HIbx857HWU00l2hV4jDEbBnjJRlwvazFvZ8AlArypDLZGVamG0kICpjdKoojCRoXCPvxaFShXn0PSk28zmqu/YWgK4wZqEvJ0Y8X2Yn01wEW1MvWr516gedutXCqpQT9i2QBpAPwnog5pr9gRrMw77Mwx3G4xILqnZ9AzJcOBGFLHGYxzJlTzyXLtXdGMcAKh069h53698QLsrVO67cklE6twwonmFGn2ndQvyJi7fTsE6daELLK1JIwWztky9BFTpx5T6N858QZ+VAqniMMUQ7hsPw1zq4eibPVYyKk23zhTO6Uslz/C+rUC8Icwi4c7hkJt/HSpRwOqef2vnSo8yr+BcP1KgvgDP+MzAW5y1QHDu3PKPOzjQNn7APBsXK7D5zRn8WswLaB039frEmO/IHDOyOFQ7eeOsszYj5nJLcE1M+CvMYRZu4O/CXHgFwsXQwrB+Acv8er7DKsVk51sCYiW+vIh3PMGPZxtt7h0HMuzJGeVnOnOhY+lQE6OI9hm/xCn2RBHWKeb8Ry8z5b7ZDyAvNMXej0ckFVEOPcSoQOpS+wus3V32brL3GIl1iChpjeTR0RdYk94uc323qVx7HBIV5nIRyOvuRsyXMcsXboeQkcH2S5di0KfWRrHXlwHIuctF47RLwikStmmbNhTmLl7GbmDP6KizsCnIYOjvlq/d//hNnFZM6KXPs0yzPcmcM4Zr/geXYYkcOwY54TipEzjjGWgcoyQ+TQYMyFipcxkQQdHAv8njrDjFTreLIN3PzG+QbjWbbBhK/zrCacuU9imdvRwmH0achvcfZMkKt8dV6qSIcAU752V1E6/ffDeX6A8lenPRHzXL2zPtM7/N5B79B3ekdgS2frnZ00vcMBdYd3l62f4TUNM7XKWfsZCeNlnK12OHQW4CxmFTiVsVi5I1POvG42yyDOirrY2eE3K4FpjnCxszQ3ws8OLXaxv587J33s6EBvKFFgR3Q25617IAUUBH1rStdRSBdUXxQS0PdBKwA9rwR+JrCvbwA4LDRQDdB2H20qq28R9dXrS1+9IkqHTFG1GWBFllxQIv/995/LLmHaiuIZqE3pRYzrP3CI8tBgpre/KdG2KMxwuHlP4C4GlpMFYlyBxaOJcBhmYROjiSC3lNw5Bo6yWxvYxPPXNlC7tSEt2ay2IKeZg+0dEOfhdG9Z2IAzgli8njuKnC6+MqXZozljrc1AO8XZ08T3YXkzkElJ9h6yxo5MN39nhePkIlMNf2W14DEq9jIal/RzghV5OqP6c0wCCGW6KAP3zxhrFsqApUXZuR33keAxfAspkq9/3J+YuiINp29HpzPkGeNA0kAXaoOBc8sgPlXIwyIrzU3pAAu/iHvEFBEsMWkfY7aC4fU9j8dMIQufoVMW3EJb4CLuvlgSpijD6CrpYORDidqgg5Or0ZMi/v4kAU0gS9DGwPkY0QRXbrr9WdIWplzWUuF723pBjWQoWZDZDN+PHKDtQ9GNgK2Ij2b4Hh286c+elOHUvzTcDN9vwQeXODTHbIWwXYYiohug/XbCJ2gYmscSzm1ZisPW7RrHgK8jsCcXV+rGVu1q7Qt6S8TfJAqpR5ijjfRvTnSlvDBVu9CsiU89HO6ix6UBqSYJirCUERelWMa2bld7YJ4FDUtEYP9mhu9PaVgyl2MSLmm8RulOKzQ+Hiacv3dr9Ka3A8GbXhmKPTn1eFjBqeaug0KyxCGy+9CO6mBwNX6dvdQcTy4AzJyzW1ENxqcl45gMxqdbmzyIlRMEex0dTF65HafS5GTyyjXhgZ2hYpcN+jt3mcWR5/EyPFWsblEFBIcqQPAdnnqliM40xNQAbMWzncUH/e0sbhubUx+HyPRlRXYqKE07dDA+G11laT3oJw1NO7dZST+SexSHiDIZC8zKpzvVMKMEpGTMAexE5yQowXORPRBKkTCMJkRqPA9nlGGp8WRQskEGVwn8btzDG+STuT2Ti2iGNydQu71tJXMNK+Xo8Aa9Gk+Rx7nwKcOKZBWf4c2r8XSQqXIbphKn6rgc3rgH9/Yzc3izgz+HO0Tw8AYZfkBT4sUCVihhxun06gko2fAZ+haHehVPHLSmZdKwFDmIwy3MPnN5fQiCvmqep4arq1fwdFK1ghaVFQ87dszpxG6+7TvG4koXdnRiWPNgcDXKzvE0IztL2m9fwtPJ9iW0jbct4+hqOhy6g6haN4txq0aHDq7i9X//T3A0Hefmt/8a7nlonk4qDk3z9QaZ5f6bRHbBi8rVybCKJQyqTU5YlSDaLZ4SNNuX82S4fTmT1lt3joNnD3onCPMEL8H2QOoimjPOlugc/peT5Wfno5OSW8fZTXJ2VQ3QfKUxM87xWwnWPWacIKyc8dnNrhmPmE/10b3GDKSfe4FDB+O+I8BGVymohSwiu2H015jk1/Wgj/0AY1FCxdGVaVI15fQzVH51zmfjMrQnu1l4JEgIX7lTvWUcz0PqIaskoYPxeFqGdpg0MPBbdapPwY9ue/t24arnIykwcRTaLJ6LclFsG4GSuuPGfrFTiYVvhpuiRHL7n1VJI4PllEq4pVkvhofWpjxvq9CfGisG/3q8c/AGRbU4fT2umoDBdPlwFEV25bK75vX40p5AybruRDHgIuICK1KOI60uIklV0QlZUrh3lguYUZU5wcHmkS1nxOtxClG+wwwae2inqsWD8uUqR6/HlVr7RXxP1nMei2XeMlTQvK7AoRKcLTXFZbaji50qp2342G45a7FHd81ZSe+XOFR5kVdYi0vHdlWknEGyz3l7qe1XJ0UUV+QO/UjAgcWv2H1XP+7cfVlE1Xvw6seqPZjFN2L6nwm5JSwuxWYgLMBuZJeUwS7SroP2UluCMIG6XhiY3TjtbnhLwgX4BpfgMxAWoIhsDJ8towgMcHDUwgc4pF1+W+NYRFzL4CLa8ZmF1aAWsmyVk4/LaEAVfU/YFn4bz2x9ObulWPbhuPE+FtMpj1WAwJPMw5UYf+zvh067hewrNc8nCWAWrgR1hClDJ1ej7MVvCn8XgHZdS53WVbcZg24fYg+n+xD7jkq5bXT9szdZe8ZZ1dhmmN5htkVFmb0tV1Fso3RpBkTYARN00J8Mns76k0GWRrO3CWwGtARjcikpUmb2dvuF5aZ93t5DVt2cV8kqjSglhRUqqUZ4dVamcd6cJw22CRgXa/GkvRpdXT8pxbjjsNVIrTI/w/cR3hCBJkTH86S4HaQGOIEtwzht78vzN5U8r7HtsSbT6jWZtsEIpCe8nT9upjfnuzhk2kZwAbqlfmwEn6HYFkVhlDMN3UwfGidtt5tC7dzjJRpCaIlH1vrytoQwGnRwMuyXsBGAZ6AN8JaJ7D7fb6Yl57vjwDGS+pyZ6jiv5GN87dVRO9R/414dHmcLc6OZBYJIiBIr9at/gEPS46Lcv35NGV3H6wKwjo7S0Y6UIQ7+F+DZocNUFhuEpQ56AV1Ru2/4Oj7lwXsjNbRlvTe6zcapjjADz24ez0MzomzASqf94qiOV3lMvMqUeJz5dcTK59hgmSDJwsaabqQiaxuGUrqjZBZCO0dxpsg9xKykaJNolkeFJHaLMaoPUZwBCaNFHCIsJZUKvBYfHd7nBudm6KN4dF4gzIxHaFUgSD/5UjEn6o4QhrpaaBx22gjNkjhtE55pAdPobfPT12qRDY2zQeIEwq7vVdsJgDzsZLzHKFNkWRBAzzICiDL1DMyZLiEPO+3O55M/2WD43xos11gSENWtSIC7tv2j2+6UFrQ6nW628Ki8cBFiGbjFPQPrFmi4RrOBmQoEj6jX9kIc+6QlOWNEtQ5bzxvNhi3jUSxbh62j/+l1ekfdrka+veFRC8A63/e+b912X3bKYANMV3EK2u10ultBU7Qa6VH3cCvks9aLBFrD9rrbB/CsdZSBPex2er3WbW8v2M7zXmcHXjM1Dfis82IHoCaqhuvtoJQlvTv5x0RYbmHcxyg2jWWkWoe8ZZip0ztsdV60ut8Bg5kKXdbttnqdXFnnu1bneb7sqNV9lpS1uy2Gma45anUOW93DTE3SX7GmUPjsqKViMeetbjftMCkrgDxf5Ys63d6RLTMsqkf+Ii3KjMQpz4w9W56MsNt9mOpRu2cLe61uNy3US/281XnW6hw1fleVoJZktSSrJVktyb6kJNvjGgxa4CvBY53moaCRDqzevcxCONqpaevGlafquuKQDUIQLB/SM4Duij0vFtjL5WrQ+iyVaEF0khSIdOB3Uuch0eopZZIInbsjEpQo8IpIvZdDvqSexr1i/C4k/hKyR9isFQ8ZKBZpSqKmxQsB7yI1dmKGroUHaY8EVlyg49hbEYXuAiII8rkXg0VNmpxEc9DF4yjkGHwyuLC/ETbevz4VxFPhRofTQ0SEomudVKUqQuOwcDW54gzUiDRuwymH5UyN/vdUp1JClPnk3qkCt2MkiOSx8EjOivfZM5YAAQq8BCMoXm48j0RKIqiUT+nEDhCsIxhS9Gi2MFwBE0iiXWJIJ6W45cty7muieaxMCwiemRP9oZZKffeBBcULRURbd43SjgPoGR11UAQZEwTx+HpNGKxwSNdUoYNnncvjJ200jSMwEBMf1neNlXyJxienTfR6en3VRIPpmyY6uR5Mm2j2r1lmxS1lsuv9Ga01Jfv5N1+aXMZ5jCq8e1SP0ohzjN40W6FscGnmoW+ObNc2GuybJd0juO1rsc9X4JCvueSfMt3fKSdPLWpqUVOLmlrU5ETNb0tSuOChT8Q52RSUR0crP9VgSGfpzCuUDqDBpxVCyKUAeex0CkCf3IP2mFxTrBYJmU8rdPPnWzOKmq6KKUXNZJKEonkoaGzOjjgMN//UnwYp8ffNKrpbhH8t1Sd3Fn1Duo97Qn9e1edLkO0raNp7k+yzqVFfkH2+LId8tSX/hGk+UlusRU0tampRU4uaTxQ123KaV2uKikfjUv+JqNp/oqPtxF3rPhHyO8d7wiQmDomE9NfwU2Dm8zVYmV1viU77u3aFu9aLfdy1dMrh2lui9paovSVqb4naW6L2lqj9vmq/r9rv68v7fVX7NPvkXke1uWrnyH5ycdVOqLTPL1kvh9TuWPbVusLw+N1Ww6PGSoqGR/tMVGJ5tGD/SE2sP3xIf34s2iPZZ7FAVhlJsvbe32w/+/uj7CdbhlBpK3ukBewLzPhbs60+0qSkR/M7kfKaJbhuIh/iR7cayspJXPN1zdf7nBgP75oV3/LD9zpozFQjk2OnNLrMAlojBpwlpgkcJDaYI3ko6SEMxho3NKhBDi03PE6f9IrCGB5Gg0QC6eNYgsg4VE8z0TQeZuA8Re49Ytym0K1ORGTfNtPeT0gZ/ywS+m00Un+TaA6PxMFzMvBEE1SaRorr5520cQWecTKDNi8GJtM0Y5UcPMAUN552kq8JEpyv03fI7Bwy06uMXPnejVx5Dq7r+9pdvqiz/9cOUvkWoh3+sFEANaf89Til6hTIPPxYNFm7dQXpbwRnEuooCDzvCl7UC+yBgwMXSGJ4nwFcGx5QpQ++npkoQI1FojXBcG5knnoNQ6TwCv6GcGUqV7KNZmKDOu3vtazV5bZbfTxEnEkiTUhmckhIeFHQRx10gEPJkYfDkPgIi+Ua36fDe5L4QUPKehUgjO5IGLZ8sqDMuE/rvsg99uBRMnkHrrn6DDOHXPjgi2sSLFCTJx/ePGw+nGD2TVszYzDlUz1YqLqKvZDEEk1hRJayxkdYuwfDy4SGTq6Zv7vbxt/r7GPj/4SIyL/gBvoDiNo/hqQpPLFbdMJPIFAGwrVbuB/LWr22+V7Wa3fayKzUrd090iCh7wli5C7RS9O3nlVAqEAk8XFIB5doq9r3SsK7qwKeEtVxIomPll48nRR3RUIacK7d/QWJCAaVkoBcISikjKBbePJP0XXu61yFPtjrluqDj962Xzb8768SRvVnCtj+7LHKnxYo/WkB2A9DNaCfIQb8MUHoe8S27x+w/s3Gdn8DJ8sfIea5Fnq10KuFXi30vpg6be5714uJNosWbbhWVeYLaziVBWUacv1Bgkpz62Z5eGsRFUTFgjlvt5XrrL1KnfXZ59RZv06M1x/g48rv8PnszxmvV69l5fuSgkhIPbD1xj62AF/gwn4XEAiMB1m1QTiKCBald3Wb02H3XV3hcIXwnIN9TfcVUS/vQVsl73LZxuo7en1Hr+/o9R29vqPXd/TaMFkbJmvD5J/fMFl5Ry/JWfbgvRRw6pFd3lUPV3Kv2CzrYZV4Htn0wpCUykmym/lQnzhDmUgy/Vnbvf0nDlyQuVh/g18SpVNamQ/pgVb3dYWxE4ASjpPOPC5VE1RxwAk5zBAjxE9MCfgOchjrYQDygDBwwtLf37aMcuvX7nKV/LBSJe/Wn83q06k+nerT6S9wOtWfzWpfgdpXoPYV+Ev5ClT6u/LoXfR7JmdYEF1qtGjQdz3O4E04QT5Vmz2qtdlv3Ansr+6f8ydzgqtfLfmir5bUKmotyWpJVkuyP/77S3vonVLxoto5VTxC0kQeFEOsbiL97lkKIO1TD6Bl9scjY4QFvIkhWAcyxMK4SWgF1FiCExcu4yiRPjpgM8+aiIXsSFw9lcVhWPEsRO95HYtQxyLUsQh1LMKf965Ta6zf1t37T3b3rAOw6gCsb1boVSm3/2oNQ6JfH2tNibilHmmNBS99aMvWQ5KUpD4XlKCIYBBRz2Ot0AZUe0fktc/cK2Tgf9DycIQ9mngh2yiDkTyjvk9Ycuzs957YGcGg2e6T7fe+FdMIq6BFZUsqrKjXUgTIocSmFUGzFvZMZgR7FLoUAeuhTpuQ1ObeIMvUGkePBHkJVT55Gj83G9f6fTvd0hgs08wQ96owWASWcveZ5lLXlZmpqHiuYmKfw3449U0Oh4eUV+bvQay7c/K6ZWZpZrDrRes1livi20Hlcx1B1baZJI4oEN2tfd3hTqTT5UWxSjL9mGsZZhsUcUWYojhE49EI+Vhh/Wabfo1PkCjEHjFPeSAzIqSLAvPwRtXbey++IMFeU/XutvfyZbLUgwCrB9+l8qcYmUKv7EXUgDi0fJjcDYW8f23Y6UsDbIVC2zI7JbI9fTtkyvwcPBsODk+HvaNu791t752M5+/Kh/VuAMlASPs4Zn5I2vvANlEZ9nZMr0/OX9P7s1F32pPPxOHqmXzRa6I38EgfZz902x34r4kGcQg5TX5gJFYCh000juch9c7JZgYX8B/g8tyoXrc9Fwj28Wtq9mphyfJBNAMKwogzOU1lprtmST3KCNX8Pi68sYm8YrOibN6RlvHj787FkBlyxKTCzCOpvJMwHLt8jZcNvYCNJjAuI5CtBkK2XjasJLf/YCp8UD4TGZwk/7PDarq5LndulzOlIiOB4dzhUsGhA3OBeBcdOJWeD1t20wB7AfEzaTRhRh+T8mPB7yQRI0XWttwebudkA1IdbO3YW+ElydLg2XOXCLZ/s0Gh+/4IPezJLGQWy/fd9ouUGHvIheu9qXatcwaZfsx+LZDyejrLJBK97T3diuwCs2WMl9Apgb8v8f0YL8mUvieQKafTbJxheSwIXsHmCTBbAonT4DMT4SanPIwBYfIm55DhefjAo3DEHIfcW2mif/x/jfYvdXG/AAA=" ConnectionId="8c7a1b4a-358d-4351-9b75-be3ec4fe2512" DisplayName="Content Generation" sap:VirtualizedContainerService.HintSize="416,56.8" sap2010:WorkflowViewState.IdRef="ConnectorActivity_2" UiPathActivityTypeId="aba52a00-4c05-318d-8f99-5ad924b2f277">
+            <isactr:ConnectorActivity.FieldObjects>
+              <isactr:FieldObject Name="prompt" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <InArgument x:TypeArguments="x:String">[strPrompt]</InArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="isPIIEnabled" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="isFilterPIIEnabled" Type="FieldArgument" />
+              <isactr:FieldObject Name="languageCode" Type="FieldArgument" />
+              <isactr:FieldObject Name="piiEntityCategories_array" Type="FieldArgument" />
+              <isactr:FieldObject Name="confidenceThreshold" Type="FieldArgument" />
+              <isactr:FieldObject Name="topK" Type="FieldArgument" />
+              <isactr:FieldObject Name="contextGrounding" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <InArgument x:TypeArguments="x:String">None</InArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="_file" Type="FieldArgument" />
+              <isactr:FieldObject Name="folderKey" Type="FieldArgument" />
+              <isactr:FieldObject Name="topP" Type="FieldArgument" />
+              <isactr:FieldObject Name="indexID" Type="FieldArgument" />
+              <isactr:FieldObject Name="max_tokens" Type="FieldArgument" />
+              <isactr:FieldObject Name="temperature" Type="FieldArgument" />
+              <isactr:FieldObject Name="frequency_penalty" Type="FieldArgument" />
+              <isactr:FieldObject Name="numberOfResults" Type="FieldArgument" />
+              <isactr:FieldObject Name="presence_penalty" Type="FieldArgument" />
+              <isactr:FieldObject Name="n" Type="FieldArgument" />
+              <isactr:FieldObject Name="top_p" Type="FieldArgument" />
+              <isactr:FieldObject Name="_stop" Type="FieldArgument" />
+              <isactr:FieldObject Name="modelName" Type="FieldArgument" />
+              <isactr:FieldObject Name="instruction" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <InArgument x:TypeArguments="x:String">You are a data extraction assistant. You reply only with valid JSON.</InArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="Xminus_signElementsminus_signServiceminus_signProfile" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <InArgument x:TypeArguments="x:String">high-capacity</InArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="out_text" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <OutArgument x:TypeArguments="x:String">[strJson]</OutArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="out_maskedText" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <OutArgument x:TypeArguments="x:String" />
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="Jit_v2_sub_generateChatCompletion" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <OutArgument x:TypeArguments="uiascb1:v2_sub_generateChatCompletion_Create" />
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="out_contextGroundingCitationsString" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <OutArgument x:TypeArguments="x:String" />
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+            </isactr:ConnectorActivity.FieldObjects>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </isactr:ConnectorActivity>
+          <isactr:ConnectorActivity Configuration="H4sIAAAAAAAACs1XXU8bORT9K1d+XA0pgbarjdQHSOiSAiXbpN2VKoRuxjcz3jj21L4OpFX++8rzRegA5Y1VHjLje33HPufYPv4h3ivS0g+tYVSGnBj8EFNCl+Y411QFxeDrVSLGpgjcNvwQH3FFYiBWVpIunxMxUr7QuKkjFzECpg6RT50qWFkjBmKWE2RkyCGrNcHRGMoyYB2MR8AWgqcezHLlAVNWa8UbkLTAoNnHMOdU97hRnJevucpy8gzfAuqYbuee3Jok2MBF4ARye0NrcgkgSLVYkCPDdZEUDcwJPGlKmSTM0ceOBiR55doaHtBIYPKsTNaD6Y3iNFcmq6r4skyOawK1KjBlHyvEoVW9eyIRs00RkfHslMlEIqbW8aWTEfa9/n4izq1dhiJycDn/l1LexdiLJv4FdWibRSImyLkYiFcZ8cX9zNg/siXkDjNX25IOlZn4oXOL8ngzqsAVA3aBEnFiIvufPbnLNTmnJDWRifWqJnHi1ArdRmyTSkRHaQzUailbzm2KdfJfgdxGJOLSDNGs0Tf1xv6COLdygg5XxBGJGNgmrcCYbrmjrVnd2FFVzI4KmROgQb35ThIW1oEnw2pFhp9moZ+IT/QtRNKbEf48k2Mr45zb8f2zd6IpVvZ7U3JrldLexNmF0t0VUcehuIvfm8DYMDmDGpwNUWOQqwcHXLPV6CBKfy/FAlPFEeM7csf+VElJ5hns7czwlDCC8Tg5V4m4LDXd3Q5anI8i+l75nl2TQ62nTWDKrgNMVBlqDW1SB5p6g/Llgmo/Aj61LjItQeO8XAxPk9tCs62IJs9isEDtKb77whrfSr15HwaH/LgeKiQ60t5RSBeTtuXYES6lvTEPodKiAW3aA7gEE3eaBRQlt2tKwFCGzVNghzqpNi7LqMEzciXXp8E6eFGAUmsWSpJJ6ZzWJa/3oRm2cWgTOntBrTy4KwY6Jke0oozKDcKrHSCUYcpK6e8gcZiI99atkKuEt6/Fi0KzpM0kd+jJT9l9/e2qg80ZbaDO6MByBBXXEYIlbaCo8iDCw2qhSIIyP62xBqZfHGCv/zera4fX+8g0GR1YRsSoNEmg20KjKT/eqKQLxNM4vHnRuQcjybE1j6rjc5vQQWEa5qwJ7kqAJK4cUS2K8nRtLJdytdF5Go+3L6SLD4qv1/3BoMVo71Fd3G20jyrkbo6fVfRbvXhWZ9G/WlMf671ogNaKFfne9O8Tw9Xj8PBk+Pr9ycGb/sH1un/tw/y6HdJKmeCvIzjN2K6HjpCpdxyM1NR7docEHvpO70MYD5f9dCpHH/u3flaMDj9mx2df+gl8IeeVNe/6vf34S2AYNAdH79ozYxLmWqVntJnZJZl3Jui4zf6Kv2cSFc3FB1UZiMZVbOMlwzOalFrH4aONqccqBqIcrUji/m8oZevOaCMGIqgCOd+r/1A5uRSJqPnY1MQ1ikrum+tHNXLKXFT+J9ol6zl6pTgzrb6TbIo/JaEhpjnJHdMeZ7Nt2o+dvfHkxkyrur32ZGe0qV30BNMlZrQ7/8O39wFolnWpSviTzNEY7oS4m7lb5Y9+7/cWiGcshuchdlmUN7rKmJSy7MB4OZ3t3FjW/VcPFjpHkwXM4scoep4LvJ1gRlP1ncTgYH8/EafoS1OkTDbM0WQR2lqRY19dR/zU6hBH84m8DS6l6lbTbinxDnGsbbq8Z2BRjZRPNapV6QPKi8ZAHI3L290KlwQr5RmX5Hsw0YSeQNow1wRpTukSXL0e4jR27PbMFmJ7tf0PBtSk/3APAAA=" ConnectionId="8c7a1b4a-358d-4351-9b75-be3ec4fe2512" DisplayName="Sentiment Analysis" sap:VirtualizedContainerService.HintSize="416,56.8" sap2010:WorkflowViewState.IdRef="ConnectorActivity_3" UiPathActivityTypeId="2141cadf-6675-3876-bd1f-14adadee2c79">
+            <isactr:ConnectorActivity.FieldObjects>
+              <isactr:FieldObject Name="text" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <InArgument x:TypeArguments="x:String">[in_ComplaintText]</InArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="modelName" Type="FieldArgument" />
+              <isactr:FieldObject Name="Xminus_signElementsminus_signServiceminus_signProfile" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <InArgument x:TypeArguments="x:String">high-capacity</InArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="out_sentimentAnalysis_sub_overallSentimentStr" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <OutArgument x:TypeArguments="x:String" />
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="out_sentimentAnalysis_sub_sentimentBreakdownStr" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <OutArgument x:TypeArguments="x:String" />
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="out_sentimentAnalysis_sub_confidenceLevel" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <OutArgument x:TypeArguments="s:Nullable(x:Int64)" />
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="out_sentimentAnalysis_sub_keyPhrasesStr_array" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <OutArgument x:TypeArguments="s:String[]" />
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="out_sentimentAnalysis_sub_analysis" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <OutArgument x:TypeArguments="x:String" />
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="out_sentimentAnalysis_sub_undertonesStr_array" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <OutArgument x:TypeArguments="s:String[]" />
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="Jit_v1_sub_sentimentminus_signanalysis" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <OutArgument x:TypeArguments="uiascb2:v1_sub_sentimentminus_signanalysis_Create">[sentimentAnalysis]</OutArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+            </isactr:ConnectorActivity.FieldObjects>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </isactr:ConnectorActivity>
+          <Assign sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="Assign_2">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[out_Priority]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[If(sentimentAnalysis.sentimentAnalysis.overallSentiment.score.GetValueOrDefault() &lt;= -50, "High", If(sentimentAnalysis.sentimentAnalysis.overallSentiment.score.GetValueOrDefault() &lt; 0, "Medium", "Low"))]</InArgument>
+            </Assign.Value>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Assign>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="449.6,24.8" sap2010:WorkflowViewState.IdRef="Sequence_4">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Error" Message="[&quot;GenAI call failed in AI_AnalyzeComplaint: &quot; + exception.Message]" />
+              <Rethrow sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="449.6,24.8" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+    <Assign sap:VirtualizedContainerService.HintSize="449.6,56.8" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strJson]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[strJson.Replace("```json", "").Replace("```", "").Trim]</InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <ui:DeserializeJson x:TypeArguments="njl:JObject" JsonSample="{x:Null}" Settings="{x:Null}" DisplayName="Deserialize JSON" sap:VirtualizedContainerService.HintSize="449.6,56.8" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_1" JsonObject="[jsonResult]" JsonString="[strJson]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:DeserializeJson>
+    <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="449.6,56.8" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+      <ui:MultipleAssign.AssignOperations>
+        <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[out_TicketNo]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(jsonResult("ticket_no") Is Nothing, "", jsonResult("ticket_no").ToString.Trim)]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[out_Train]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(jsonResult("train") Is Nothing, "", jsonResult("train").ToString.Trim)]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[out_TravelDate]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(jsonResult("travel_date") Is Nothing, "", jsonResult("travel_date").ToString.Trim)]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_4">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:Int32">[out_DelayMinutes]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:Int32">[CInt(Val(If(jsonResult("delay_minutes") Is Nothing, "0", jsonResult("delay_minutes").ToString)))]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_5">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[out_Summary]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(jsonResult("summary") Is Nothing, "", jsonResult("summary").ToString.Trim)]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_6">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[out_Category]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[strTopCategory]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+        </scg:List>
+      </ui:MultipleAssign.AssignOperations>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MultipleAssign>
+    <If Condition="[String.IsNullOrWhiteSpace(out_TicketNo) OrElse String.IsNullOrWhiteSpace(out_Train) OrElse String.IsNullOrWhiteSpace(out_TravelDate) OrElse out_TicketNo.ToLower = &quot;null&quot; OrElse out_Train.ToLower = &quot;null&quot; OrElse out_TravelDate.ToLower = &quot;null&quot;]" sap:VirtualizedContainerService.HintSize="449.6,56.8" sap2010:WorkflowViewState.IdRef="If_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Throw Exception="[New BusinessRuleException(&quot;AI could not find essential data in the complaint (ticket number, train or travel date)&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Throw>
+        </Sequence>
+      </If.Then>
+    </If>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="449.6,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;AI result: &quot; + out_Category + &quot; | &quot; + out_TicketNo + &quot; | &quot; + out_Train + &quot; | &quot; + out_TravelDate + &quot; | &quot; + out_DelayMinutes.ToString + &quot; min | priority &quot; + out_Priority]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
   </Sequence>
 </Activity>
