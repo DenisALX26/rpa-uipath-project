@@ -1,0 +1,7 @@
+.local/
+.objects/
+.settings/
+.tmh/
+*.nupkg
+Performer/Data/Atasamente/
+Performer/Data/Output/
