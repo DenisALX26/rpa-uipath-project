@@ -4,4 +4,5 @@
 .tmh/
 *.nupkg
 Performer/Data/Attachments/
-Performer/Data/Output/~*.xaml
+Performer/Data/Output/
+~*.xaml
